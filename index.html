@@ -174,13 +174,67 @@
     #view3d { min-height:0; }
   }
 </style>
+<style id="habillage">/* Habillage façon cockpit */
+  :root { --k-bg:#fff; --k-fond:#f8fafc; --k-panel:#f1f5f9; --k-fg:#020817; --k-muted:#64748b; --k-line:#e2e8f0; --k-fort:#0f172a; --k-fortfg:#f8fafc; --k-ombre:0 1px 2px #0f172a14;
+    --k-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); color-scheme:light; }
+  :root:is([data-theme=nuit],[data-theme=sombre],[data-theme=dark]) { --k-bg:#020817; --k-fond:#0b1322; --k-panel:#1e293b; --k-fg:#f8fafc; --k-muted:#94a3b8; --k-line:#1e293b; --k-fort:#e2e8f0; --k-fortfg:#0f172a; --k-ombre:0 1px 2px #0006; color-scheme:dark; }
+  .ic { width:16px; height:16px; flex:none; display:inline-block; vertical-align:-3px; background:none; box-shadow:none; border-radius:0; }
+  .jn { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; min-height:0; flex:none; margin:0; padding:0; border:1px solid var(--k-line); border-radius:8px; background:var(--k-bg); color:var(--k-fg); cursor:pointer; box-shadow:none; }
+  .jn:hover { background:var(--k-panel); } .jn .ic { vertical-align:0; }
+  .jn .ic:first-child { display:none; }
+  :root:is([data-theme=nuit],[data-theme=sombre],[data-theme=dark]) .jn .ic:first-child { display:block; }
+  :root:is([data-theme=nuit],[data-theme=sombre],[data-theme=dark]) .jn .ic:last-child { display:none; }
+
+  /* le rouge reste la couleur de découpe dans le plan ; les menus passent à l'ardoise, le phosphore garde son vert */
+  :root, html[data-theme=clair] { --bg:#f8fafc; --fg:#020817; --panel:#fff; --line:#e2e8f0; --muted:#64748b; --tile:#fff; --input:#fff; --hi:#f1f5f9; }
+  html[data-theme=sombre] { --bg:#0b1322; --fg:#f8fafc; --panel:#020817; --line:#1e293b; --muted:#94a3b8; --tile:#0b1322; --input:#020817; --hi:#1e293b; --paper:#0f172a; --v3d:#0b1322; }
+  html[data-theme=phosphore] { --k-bg:#0a1710; --k-fond:#071009; --k-panel:#113322; --k-fg:#7dffa0; --k-muted:#4faa72; --k-line:#14452a; --k-fort:#39ff88; --k-fortfg:#062a14; color-scheme:dark; }
+  aside, #bottombar { --acc:var(--k-fort); --accfg:var(--k-fortfg); }
+  :is(aside,#bottombar) {
+    input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]), select, textarea { font-family:inherit; font-size:13px; color:var(--k-fg); background-color:var(--k-bg); border:1px solid var(--k-line); border-radius:8px; padding:6px 9px; min-height:32px; outline-offset:1px; }
+    select { appearance:none; -webkit-appearance:none; padding-right:28px; background-image:var(--k-chev); background-repeat:no-repeat; background-position:right 8px center; background-size:14px; text-overflow:ellipsis; }
+    input[type=checkbox], input[type=radio], input[type=range] { accent-color:var(--k-fort); }
+    :is(input,select,textarea,button,summary):focus-visible { outline:2px solid #94a3b8; }
+  }
+
+  body { font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+  aside { width:324px; padding:16px; }
+  aside h1 { display:flex; align-items:center; justify-content:space-between; font-size:15px; font-weight:600; letter-spacing:-.01em; margin-bottom:12px; }
+  #name { font-size:13px; margin-bottom:10px; }
+  aside > details { border-top:1px solid var(--line); margin:0 -16px; padding:0 16px; }
+  aside > details > summary, aside > details[open] > summary { background:none; color:var(--fg); border:0; border-radius:8px; margin:4px -8px; padding:9px 8px; gap:10px; justify-content:flex-start; font-size:13px; font-weight:500; letter-spacing:0; text-transform:none; }
+  aside > details > summary:hover { background:var(--k-panel); }
+  aside > details > summary > .ic { color:var(--muted); } aside > details[open] > summary > .ic { color:var(--k-fort); } aside > details[open] > summary { font-weight:600; }
+  aside > details > summary::after, aside > details[open] > summary::after { content:''; margin-left:auto; width:14px; height:14px; background:var(--k-chev) center/14px no-repeat; transition:transform .15s; }
+  aside > details[open] > summary::after { transform:rotate(180deg); }
+  aside > details[open] { padding-bottom:14px; }
+  aside label { margin:6px 0; } .info { line-height:1.5; }
+  :is(aside,#bottombar) button { border-color:var(--line); border-radius:8px; padding:6px 10px; font:inherit; } :is(aside,#bottombar) button:hover:not(:disabled) { background:var(--k-panel); }
+  #hpchips { display:flex; flex-wrap:wrap; gap:4px; margin:6px 0; } #hpchips button { margin:0; padding:4px 0; width:34px; border-radius:7px; } #hpchips button.on { background:var(--acc); color:var(--accfg); }
+  .tile, .caps button, .paltabs button { border-radius:9px !important; } .tile:hover { background:var(--k-panel); border-color:var(--line); }
+  .palh { text-transform:none; letter-spacing:0; font-weight:500; font-size:12px; }
+  .seg { border:0; border-radius:9px; background:var(--k-panel); padding:3px; gap:2px; overflow:visible; }
+  .seg button, .seg button + button { border:0; border-radius:7px; background:none; color:var(--muted); font-weight:500; padding:6px 13px; font-size:13px; }
+  .seg button:hover:not(:disabled) { background:none; color:var(--fg); } .seg button.on, .seg button.on:hover { background:var(--k-bg) !important; color:var(--fg); box-shadow:var(--k-ombre); }
+  #themes button { padding:5px 7px; line-height:0; } #themes .ic { width:15px; height:15px; vertical-align:0; }
+  .viewbar { background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 18px #0f172a14; padding:7px 10px; gap:8px; }
+  .viewbar > button .ic { margin-right:5px; } .viewbar label { margin:0 4px; color:var(--muted); } .viewbar select { min-height:32px; padding:5px 28px 5px 9px; }
+  #bottombar { background:none; gap:8px; } #editbar { border-radius:12px; }
+  details.fp { border:0; padding:0; } .fp summary { border-radius:8px; padding:5px 24px 5px 9px; font-size:14px; } .fp summary::after { content:''; top:50%; margin-top:-7px; width:14px; height:14px; background:var(--k-chev) center/14px no-repeat; }
+  .fp .list { border-radius:10px; } .fp .opt { border-radius:7px !important; }
+  #lib li, #rklist li { border-radius:8px; }
+  svg#view { border-radius:4px; box-shadow:0 0 0 1px var(--line),0 8px 30px #0f172a12; }
+  #beta { background:var(--panel); color:var(--muted); border:1px solid var(--line); box-shadow:none; border-radius:8px; } #beta:hover { color:var(--fg); filter:none; }
+  aside a { color:inherit; }
+  @media (max-width:760px) { aside { width:auto; } .viewbar .long { display:none; } .viewbar > button .ic { margin:0; } .viewbar { border:0; box-shadow:none; background:none; } :is(aside,#bottombar) :is(input,select) { font-size:16px; } }
+</style>
 </head>
 <body>
 <aside>
-  <h1>Eurorack Designer</h1>
+  <h1>Eurorack Designer <span class="seg" id="themes"><button data-t="clair" title="Jour" aria-label="Jour"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></svg></button><button data-t="sombre" title="Nuit" aria-label="Nuit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button><button data-t="phosphore" title="Phosphore" aria-label="Phosphore"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19h8M4 17l6-6l-6-6"/></svg></button></span></h1>
   <input id="name" placeholder="Nom du module" maxlength="60">
 
-  <details open name="side" id="secPanel"><summary>1 · Panneau</summary>
+  <details open name="side" id="secPanel"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 6H2m20 12H2M6 2v20M18 2v20"/></svg><span>Panneau</span></summary>
   <label>Format <select id="fmt">
     <option value="3u">3U (128,5 mm)</option>
     <option value="ij">1U Intellijel (39,65 mm)</option>
@@ -199,12 +253,12 @@
   <label>Police par défaut <span id="font"></span></label>
   </details>
 
-  <details name="side"><summary>2 · Composants</summary>
+  <details name="side"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0zm-13.239 0a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0zm6.619 6.619a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0zm0-13.238a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg><span>Composants</span></summary>
   <div id="presets"></div>
   <p class="info">Glisse une miniature sur le panneau (ou clic = au centre).</p>
   </details>
 
-  <details name="side"><summary>3 · Gravure</summary>
+  <details name="side"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m18 13l-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704zM3 3l6.586 6.586"/><circle cx="11" cy="11" r="2"/></g></svg><span>Gravure</span></summary>
   <div id="engrave"></div>
   <div id="iconbox">
     <input id="iconq" type="search" placeholder="Chercher une icône (200 000 icônes, toutes bibliothèques)…">
@@ -213,7 +267,7 @@
   <p class="info">Formes, symboles et textes sont gravés, pas découpés. Les formes et les logos se redimensionnent par leurs poignées. Un logo SVG/PNG peut être glissé depuis le Finder (avec Maj = image de référence à décalquer).</p>
   </details>
 
-  <details name="side" id="secRack"><summary>4 · Rack</summary>
+  <details name="side" id="secRack"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></g></svg><span>Rack (sous-app)</span></summary>
   <label>Largeur <select id="rkstd">
     <option value="42">42 HP · valise</option><option value="48">48 HP</option><option value="60">60 HP</option>
     <option value="62">62 HP · skiff</option><option value="84" selected>84 HP · 19″ complet</option><option value="88">88 HP</option>
@@ -229,12 +283,25 @@
   <p class="info">Clique sur un module enregistré pour le poser dans la première place libre, puis glisse-le dans le rack (aimanté au HP, d'une rangée à l'autre). Double-clic sur un module posé pour le retirer.</p>
   </details>
 
-  <details name="side" id="secQuote"><summary>Devis (labo)</summary>
+  <details name="side" id="secRail"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14"/></svg><span>Générateur de rails</span></summary>
+  <label>Longueur (défaut 84 HP) <input id="rlhp" type="number" min="1" max="500" step="1" value="84"> HP = <input id="rlmm" type="number" min="5" max="2540" step="0.1" value="426.72"> mm</label>
+  <label>Nombre de rails (défaut 4) <input id="rln" type="number" min="1" max="16" step="1" value="4"></label>
+  <label>Hauteur du rail (mm, défaut 10) <input id="rlh" type="number" min="5" max="30" step="0.5" value="10"></label>
+  <label>Ø des trous (mm, défaut 2,6) <input id="rld" type="number" min="1" max="8" step="0.1" value="2.6"></label>
+  <label>Un trou tous les <select id="rlpas"><option value="1" selected>1 HP (5,08 mm) · trame Doepfer</option><option value="2">2 HP (10,16 mm)</option><option value="3">3 HP (15,24 mm)</option></select></label>
+  <label title="Les rails se touchent : le trait de coupe commun n'est tracé qu'une fois">Rails collés <input id="rlcoll" type="checkbox" checked></label>
+  <div class="row"><button id="rlview">Voir les rails</button><button id="rlrack">Reprendre le rack</button></div>
+  <div class="row"><button id="exRailSvg">Exporter SVG</button><button id="exRailDxf">Exporter DXF</button></div>
+  <div class="info" id="rlinfo"></div>
+  <p class="info">Trous ronds centrés en hauteur, alignés sur la trame Doepfer : 7,5 mm du bord puis au pas choisi. Ø 2,6 = vis M3 vissée directement dans le MDF (rail maison du 06/10) ; Ø 3,2 = passage libre avec écrou. Deux rails par rangée (haut et bas). Le kerf de la section « Export FAO » est compensé (rails collés : le trait partagé coûte un demi-kerf de hauteur à chacun). Pas de trou en bout : le rail se visse ou se colle par la tranche dans les flancs.</p>
+  </details>
+
+  <details name="side" id="secQuote"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 17V7m4 1h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1a1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1a1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2a1 1 0 0 1-1-1z"/></g></svg><span>Devis (labo)</span></summary>
   <table id="quote"></table>
   <p class="info">Prix unitaire par type de composant, enregistré dans ce navigateur. Section d'atelier : elle n'apparaît pas sur la version en ligne.</p>
   </details>
 
-  <details name="side"><summary>Mes modules</summary>
+  <details name="side"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 6l4 14M12 6v14M8 8v12M4 4v16"/></svg><span>Mes modules</span></summary>
   <div class="row">
     <button id="libSave">Enregistrer</button>
     <button id="newMod">Nouveau</button>
@@ -256,23 +323,40 @@
   <input id="logofile" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg" hidden>
   </details>
 
-  <details name="side"><summary>Export laser</summary>
-  <label>Textes en tracés <input id="topath" type="checkbox" checked></label>
-  <label>Ajouter un carré de référence <input id="refsq" type="checkbox"></label>
-  <label>Compenser le kerf <input id="kerfon" type="checkbox" checked></label>
-  <label>Kerf de ma découpeuse (mm) <input id="kerf" type="number" min="0" max="1" step="0.05" value="0"></label>
-  <div class="row"><button id="exSvg">Exporter SVG</button><button id="exDxf">Exporter DXF</button></div>
-  <p class="info">Toutes les cotes de l'appli sont les cotes réelles.<br><b>SVG = ta découpeuse</b> : le kerf ci-dessus y est compensé (trous plus petits, contours plus grands de la moitié du kerf par bord). Ne pas remettre de décalage de kerf dans LightBurn. Rouge = découpe, bleu = gravure.<br><b>DXF = fabricants</b> : toujours aux cotes réelles, sans kerf. Calques DECOUPE et GRAVURE, trous en vrais cercles.<br>Les logos découpés ne sont pas compensés.<br>Carré de référence : 100 × 100 mm en vert (calque REPERE en DXF), à droite du panneau, jamais compensé. Le mesurer après l'import, puis désactiver son calque.</p>
+  <details name="side"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M4 9.344V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-1.821-1.172M7 12l-3 3"/><path d="m7 18l-3-3h8"/></g></svg><span>Export FAO</span></summary>
+  <label>Format <select id="exFmt">
+    <option value="svg">SVG · ma découpeuse laser</option>
+    <option value="dxf">DXF · fabricant</option>
+    <option value="gcode">G-code · fraiseuse CNC</option>
+  </select></label>
+  <label class="ex-svg">Textes en tracés <input id="topath" type="checkbox" checked></label>
+  <label class="ex-svg ex-dxf">Ajouter un carré de référence <input id="refsq" type="checkbox"></label>
+  <label class="ex-svg">Compenser le kerf <input id="kerfon" type="checkbox" checked></label>
+  <label class="ex-svg">Kerf de ma découpeuse (mm) <input id="kerf" type="number" min="0" max="1" step="0.05" value="0"></label>
+  <label class="ex-gcode"><b>Diamètre de la fraise (mm)</b> <input id="gTool" type="number" min="0.3" max="8" step="0.05" placeholder="à mesurer"></label>
+  <label class="ex-gcode">Épaisseur de la plaque (mm) <input id="gThick" type="number" min="0.5" max="20" step="0.1" value="2"></label>
+  <label class="ex-gcode">Profondeur par passe (mm) <input id="gPass" type="number" min="0.02" max="5" step="0.01" value="0.15"></label>
+  <label class="ex-gcode">Avance (mm/min) <input id="gFeed" type="number" min="5" max="5000" step="5" value="120"></label>
+  <label class="ex-gcode">Plongée (mm/min) <input id="gPlunge" type="number" min="5" max="2000" step="5" value="40"></label>
+  <label class="ex-gcode">Broche (tr/min) <input id="gRpm" type="number" min="0" max="60000" step="500" value="11000"></label>
+  <label id="wegRow" hidden>Contraintes fraiseuse Wegstr Light <input id="weg" type="checkbox"></label>
+  <p id="wegInfo" class="info" hidden></p>
+  <div class="row"><button id="exGo">Exporter</button></div>
+  <p class="info">Toutes les cotes de l'appli sont les cotes réelles. Rouge = découpe, bleu = gravure.</p>
+  <p class="info ex-svg"><b>SVG = ta découpeuse laser</b> : le kerf ci-dessus y est compensé (trous plus petits, contours plus grands de la moitié du kerf par bord). Ne pas remettre de décalage de kerf dans LightBurn. Les logos découpés ne sont pas compensés.</p>
+  <p class="info ex-dxf"><b>DXF = fabricants</b> : toujours aux cotes réelles, sans kerf. Calques DECOUPE et GRAVURE, trous en vrais cercles.</p>
+  <p class="info ex-svg ex-dxf">Carré de référence : 100 × 100 mm en vert (calque REPERE en DXF), à droite du panneau, jamais compensé. Le mesurer après l'import, puis désactiver son calque.</p>
+  <p class="info ex-gcode"><b>G-code = fraiseuse</b> : découpes seulement (la gravure n'est pas incluse). Le trajet est décalé du rayon de la fraise : à l'intérieur pour les trous, à l'extérieur pour le contour, qui est fraisé en dernier. Origine X0 Y0 = coin bas gauche du panneau, Z0 = dessus de la plaque. Mesure ta fraise au pied à coulisse : une erreur de 0,1 mm change la taille de chaque trou de 0,1 mm. Coins intérieurs arrondis au rayon de la fraise. Pas de ponts de maintien : fixer la plaque au scotch double face sur une planche martyre.</p>
   </details>
 
-  <details name="side"><summary>Crédits</summary>
+  <details name="side"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676a.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>Crédits</span></summary>
   <p class="info">Modèles 3D des composants : <a href="https://jolin.tech/componentslibrary" target="_blank" rel="noopener">Jolin</a>, licence CC BY 4.0.<br>
   Banque de données des modules du commerce (largeurs en HP, profondeurs, visuels de panneaux) : <a href="https://modulargrid.net/" target="_blank" rel="noopener">ModularGrid</a> — consultation manuelle, aucune récupération automatique.<br>
   Icônes de la recherche : <a href="https://icones.js.org" target="_blank" rel="noopener">Iconify</a>, plus de 200 000 icônes servies à la demande ; chaque jeu garde sa licence (le nom du jeu est indiqué au survol).<br>
   Cotes du format : Doepfer A-100, <a href="https://www.exploding-shed.com/synth-diy-guides/standards-of-eurorack/eurorack-dimensions/" target="_blank" rel="noopener">Exploding Shed</a>.</p>
   </details>
 
-  <details name="side"><summary>Image de référence</summary>
+  <details name="side"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></g></svg><span>Image de référence</span></summary>
   <div class="row"><button id="bgPick">Choisir une image…</button><button id="bgDel">Retirer</button></div>
   <div class="prow"><label>Largeur (mm) <input id="bgW" type="number" step="1" value="40"></label><label>Opacité <input id="bgO" type="range" min="5" max="100" value="35"></label></div>
   <div class="prow"><label>X <input id="bgX" type="number" step="1" value="0"></label><label>Y <input id="bgY" type="number" step="1" value="0"></label></div>
@@ -280,7 +364,7 @@
   <input id="bgfile" type="file" accept="image/*" hidden>
   </details>
 
-  <details name="side"><summary>Affichage</summary>
+  <details name="side"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/></g></svg><span>Affichage</span></summary>
   <label>Thème <select id="theme">
     <option value="clair">Clair</option><option value="sombre">Sombre</option><option value="phosphore">Phosphore vert</option>
   </select></label>
@@ -304,8 +388,9 @@
   <div id="bottombar">
   <div id="editbar"><div id="props"></div></div>
   <div class="viewbar">
-    <button id="undo" title="Annuler la dernière action (⌘Z)">↶ Annuler</button><button id="redo" title="Rétablir (⇧⌘Z)">↷ Rétablir</button><button id="clear" title="Vider le panneau (annulable avec ⌘Z)">Vider</button>
-    <div class="seg"><button id="vPlan" class="on">Plan</button><button id="vReal">Aperçu</button><button id="v3d">3D</button><button id="vRack">Rack</button></div>
+    <button id="undo" title="Annuler la dernière action (⌘Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></g></svg><span class="long">Annuler</span></button><button id="redo" title="Rétablir (⇧⌘Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m15 14l5-5l-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></g></svg><span class="long">Rétablir</span></button><button id="clear" title="Vider le panneau (annulable avec ⌘Z)">Vider</button>
+    <div class="seg"><button id="vPlan" class="on">Plan</button><button id="vReal">Aperçu</button><button id="v3d">3D</button></div>
+    <div class="seg" title="Sous-applications, indépendantes du panneau en cours"><button id="vRack">Rack</button><button id="vRail">Rails</button></div>
     <label id="hideRow" title="Ne montrer que la plaque percée et la gravure">Sans composants <input id="hide" type="checkbox"></label>
     <select id="pcol" title="Couleur du panneau"><option value="alu">Aluminium</option><option value="noir">Noir</option><option value="blanc">Blanc</option><option value="mdf">MDF</option><option value="pcb">PCB (FR4)</option></select>
     <button id="zout" title="Dézoomer (molette)">−</button><button id="zin" title="Zoomer (molette)">+</button>
@@ -318,7 +403,7 @@
 </main>
 
 <script>
-const VERSION = '2.1', BUILD = '16/10/2026';
+const VERSION = '2.3', BUILD = '02/01/2027';
 const HP = 5.08;
 // Largeurs réelles Doepfer (table exploding-shed.com)
 const WIDTHS = {1:5.00,2:9.80,4:20.00,6:30.00,8:40.30,10:50.50,12:60.60,14:70.80,16:80.90,18:91.30,20:101.30,22:111.40,28:141.90,42:213.00};
@@ -812,7 +897,27 @@ function issues() {
     const hh = pl.perp ? CUBE/2 : pl.h/2;
     if (pl.x - pl.w/2 < 0 || pl.x + pl.w/2 > w || pl.y - hh < 0 || pl.y + hh > h) out.set(i, 'plateforme hors du panneau');
   }
+  if ($('weg').checked) state.items.forEach((it, i) => { // fraise Ø2 : rien de plus petit qu'elle, coins intérieurs arrondis à son rayon
+    if (it.type === 'hole' && it.d < WEG.mill) out.set(i, `trou plus petit que la fraise Ø${WEG.mill}`);
+    if (it.type === 'rect' && it.kind !== 'so45') {
+      if (Math.min(it.w, it.h) < WEG.mill) out.set(i, `découpe plus étroite que la fraise Ø${WEG.mill}`);
+      else if ((it.r || 0) < WEG.mill/2) out.set(i, `coins arrondis à R${WEG.mill/2} par la fraise : le composant carré rentre-t-il ?`);
+    }
+  });
   return out;
+}
+// Fraiseuse Wegstr Light du fablab (option locale, jamais sur GitHub Pages) : zone 140 × 200, avance 170 mm/min au plus
+// Réglages = ceux du G-code (Export FAO) ; fraise Ø2 supposée tant qu'elle n'est pas renseignée
+const gpar = () => ({tool: +$('gTool').value || 0, thick: +$('gThick').value || 2, pass: +$('gPass').value || 0.15, feed: +$('gFeed').value || 120, plunge: +$('gPlunge').value || 40, rpm: +$('gRpm').value || 0});
+const WEG = {get mill() { return gpar().tool || 2; }, zone:[140, 200], get thick() { return gpar().thick; }, get pass() { return gpar().pass; }, get feed() { return gpar().feed; }};
+const fr = v => String(+v.toFixed(2)).replace('.', ',');
+function wegCheck() {
+  const w = W(), h = H(), {tw, th} = plateLayout(), [a, b] = [Math.min(tw, th), Math.max(tw, th)];
+  const L = 2*(tw + th) + mountHoles().length*(Math.PI*MOUNT.d + 2*MOUNT.slot)
+    + state.items.reduce((n, it) => n + (it.type === 'hole' ? Math.PI*it.d : it.type === 'rect' ? (it.kind === 'so45' ? Math.PI*(it.cut || 41) : 2*(it.w + it.h)) : it.type === 'plate' ? 2*(it.w + it.h) : 0), 0);
+  const min = L * Math.ceil(WEG.thick/WEG.pass) / WEG.feed;
+  return (a > WEG.zone[0] || b > WEG.zone[1] ? `⚠ ${fr(tw)} × ${fr(th)} mm ne rentre pas dans la zone de 140 × 200 mm. ` : `Rentre dans la zone de 140 × 200 mm. `)
+    + `Fraisage estimé : ${min >= 60 ? Math.floor(min/60) + ' h ' : ''}${Math.round(min % 60)} min (${Math.round(L)} mm de contours, ${Math.ceil(WEG.thick/WEG.pass)} passes de ${fr(WEG.pass)} mm à ${WEG.feed} mm/min, gravure non comptée).`;
 }
 const bodyRect = it => { // ponytail: encombrement traité à 0° ou 90° près, suffisant pour des rectangles presque carrés
   const e = BODY[it.kind], b = typeof e === 'function' ? e(it) : e;
@@ -827,6 +932,8 @@ function bodiesSvg() {
 }
 function issuesSvg() {
   const list = issues();
+  $('wegInfo').hidden = !$('weg').checked;
+  if ($('weg').checked) $('wegInfo').textContent = wegCheck();
   $('warn').textContent = list.size ? `⚠ ${list.size} composant${list.size > 1 ? 's' : ''} à vérifier` : '';
   $('warn').title = [...new Set(list.values())].join(', ');
   $('bugs').innerHTML = list.size ? `<b>⚠ À rectifier</b>` + [...list].map(([i, m]) => `<div data-bug="${i}">${itemName(state.items[i])} : ${m}</div>`).join('') : '';
@@ -937,10 +1044,55 @@ function plateLayout(labels) {
   return {s, tw, th};
 }
 
+// ---------- Rails de rack ----------
+const railOpts = () => ({L: Math.max(20, +$('rlmm').value || 84*HP), n: Math.max(1, +$('rln').value || 1),
+                         h: Math.max(5, +$('rlh').value || 10), pas: +$('rlpas').value || 1, d: Math.max(1, +$('rld').value || 2.6),
+                         gap: $('rlcoll').checked ? 0 : 5});
+const railSize = o => [o.L, o.n*o.h + (o.n - 1)*o.gap];
+function railSvg() {
+  const o = railOpts(), [L, H] = railSize(o), d = o.d - KERF, k = KERF/2;
+  const xs = [];
+  for (let x = MOUNT.x; x <= L - MOUNT.x + 0.01; x += o.pas*HP) xs.push(+x.toFixed(2));
+  const holes = y => xs.map(x => `<circle cx="${x}" cy="${(y + o.h/2).toFixed(2)}" r="${(d/2).toFixed(3)}"/>`).join('');
+  let s = '<g fill="none" stroke="#f00" stroke-width="0.1">';
+  if (o.gap === 0) { // rails collés : le trait de coupe commun n'est tracé qu'une fois
+    s += `<rect x="${-k}" y="${-k}" width="${(L + 2*k).toFixed(2)}" height="${(H + 2*k).toFixed(2)}"/>`;
+    for (let i = 1; i < o.n; i++) s += `<line x1="0" y1="${(i*o.h).toFixed(2)}" x2="${L.toFixed(2)}" y2="${(i*o.h).toFixed(2)}"/>`;
+    for (let i = 0; i < o.n; i++) s += holes(i*o.h);
+  } else for (let i = 0; i < o.n; i++) {
+    const y = i*(o.h + o.gap);
+    s += `<rect x="${-k}" y="${(y - k).toFixed(2)}" width="${(L + 2*k).toFixed(2)}" height="${(o.h + 2*k).toFixed(2)}"/>` + holes(y);
+  }
+  return s + '</g>';
+}
+const railMarkup = () => { const o = railOpts(), [w, h] = railSize(o);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w.toFixed(2)}mm" height="${h.toFixed(2)}mm" viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}">${railSvg()}</svg>`; };
+function railExport(dxf) {
+  const o = railOpts(), k = $('kerfon').checked ? kerfVal() : 0;
+  KERF = k; const m = railMarkup(); KERF = 0;
+  const base = `rails_${o.hp}HP_x${o.n}`;
+  if (dxf) download(base + '.dxf', svgToDxf(m), 'application/dxf');
+  else download(base + (k ? `_kerf${k}` : '') + '.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + m, 'image/svg+xml');
+}
+$('exRailSvg').onclick = () => railExport(false);
+$('exRailDxf').onclick = () => railExport(true);
+$('rlview').onclick = () => setView('rail');
+$('rlrack').onclick = () => { $('rlhp').value = rack.hp; $('rlhp').oninput(); $('rln').value = 2*rack.rows.length; setView('rail'); };
+const railRefresh = () => { if (view === 'rail') render(); else renderRailInfo(); };
+for (const id of ['rln', 'rlh', 'rlpas', 'rlcoll', 'rld']) $(id).oninput = $(id).onchange = railRefresh;
+// les deux champs de longueur se traduisent l'un l'autre
+$('rlhp').oninput = () => { $('rlmm').value = +((+$('rlhp').value || 0)*HP).toFixed(2); railRefresh(); };
+$('rlmm').oninput = () => { $('rlhp').value = +((+$('rlmm').value || 0)/HP).toFixed(2); railRefresh(); };
+function renderRailInfo() {
+  const o = railOpts(), [w, h] = railSize(o), n = Math.floor((w - 2*MOUNT.x)/(o.pas*HP)) + 1;
+  $('rlinfo').textContent = `Planche ${w.toFixed(1)} × ${h.toFixed(1)} mm · ${o.n} rail${o.n > 1 ? 's' : ''} de ${w.toFixed(1)} mm · ${n} trous chacun (${o.n*n} au total)` + (o.gap ? '' : ` · collés, ${o.n - 1} trait${o.n > 2 ? 's' : ''} de coupe économisé${o.n > 2 ? 's' : ''}`);
+}
+
 // Dessin de l'écran (sans reconstruire la barre latérale) ; en 3D, reconstruction différée de la scène
 function paint() {
   if (view === '3d') { clearTimeout(paint.t); paint.t = setTimeout(build3d, 150); return; }
   if (view === 'rack') { svg.innerHTML = rackSvg(); return; }
+  if (view === 'rail') { svg.innerHTML = railSvg(); return; }
   let s = panelSvg(true);
   if (view === 'plan') s += plateLayout(true).s; // les pièces à découper, posées à côté de la face
   if (repOpen && state.items[sel]) s += repGhosts(); // aperçu direct de la répétition
@@ -954,6 +1106,13 @@ function paint() {
 
 function render() {
   renderProps(); // avant le calcul du zoom : sur mobile, la barre d'édition mange de la hauteur
+  if (view === 'rail') { // la planche de rails se cadre sur la largeur disponible
+    const [w, h] = railSize(railOpts()), m = 4;
+    const z = Math.max(0.3, (document.querySelector('main').clientWidth - 40)/(w + 2*m) * zoomMul);
+    svg.setAttribute('viewBox', `${-m} ${-m} ${w + 2*m} ${h + 2*m}`);
+    svg.setAttribute('width', (w + 2*m)*z); svg.setAttribute('height', (h + 2*m)*z);
+    renderRailInfo(); paint(); return;
+  }
   if (view === 'rack') { // le rack se cadre sur la largeur disponible
     const main = document.querySelector('main'), z = Math.max(0.3, (main.clientWidth - 40) / (rackW() + 8) * zoomMul), m = 4;
     svg.setAttribute('viewBox', `${-m} ${-m} ${rackW() + 2*m} ${rackH() + 2*m}`);
@@ -1409,8 +1568,11 @@ function renderQuote() {
 
 const LIB = 'eurorack.library';
 const readLib = () => { try { return JSON.parse(localStorage.getItem(LIB)) || {}; } catch { return {}; } };
+// le mur Eurorack du musée (tableau des sessions, sur ce Mac) suit la bibliothèque : envoyée à chaque changement et à l'ouverture
+const versMusee = lib => location.protocol === 'file:' && fetch('http://localhost:8767/api/eurorack/bibliotheque', { method: 'POST', mode: 'no-cors',
+  body: JSON.stringify({ format: 'eurorack-panel', version: 1, modules: Object.values(lib).map(normalize) }) }).catch(() => {});
 function writeLib(lib) {
-  try { localStorage.setItem(LIB, JSON.stringify(lib)); return true; }
+  try { localStorage.setItem(LIB, JSON.stringify(lib)); versMusee(lib); return true; }
   catch { msg('Bibliothèque pleine (logos trop lourds ?) : exporte tes modules en fichier.'); return false; }
 }
 function saveToLib(s = state) { const lib = readLib(); lib[s.id] = {...s, savedAt: Date.now()}; return writeLib(lib); }
@@ -1589,7 +1751,7 @@ function syncInputs() {
   mountFontPicker();
 }
 
-// ---------- Export laser ----------
+// ---------- Export FAO (SVG laser, DXF fabricant, G-code fraiseuse) ----------
 
 // Textes → tracés (opentype.js + fichiers de police fontsource) : LightBurn/Illustrator n'ont pas besoin des polices
 const loadOpentype = () => window.opentype ? Promise.resolve() : new Promise((ok, ko) => {
@@ -1637,25 +1799,44 @@ async function exportMarkup(paths) {
 const kerfVal = () => Math.min(1, Math.max(0, +$('kerf').value || 0));
 try { $('kerf').value = localStorage.getItem('eurorack.kerf') || 0; } catch {}
 try { $('kerfon').checked = localStorage.getItem('eurorack.kerfon') !== '0'; } catch {}
+if (location.protocol === 'file:') $('wegRow').hidden = false; // option perso : seulement dans la copie locale
+try { $('weg').checked = !$('wegRow').hidden && localStorage.getItem('eurorack.weg') === '1'; } catch {}
+$('weg').onchange = () => { try { localStorage.setItem('eurorack.weg', $('weg').checked ? 1 : 0); } catch {} render(); };
 $('kerfon').onchange = () => { try { localStorage.setItem('eurorack.kerfon', $('kerfon').checked ? 1 : 0); } catch {} };
 $('kerf').onchange = () => { $('kerf').value = kerfVal(); try { localStorage.setItem('eurorack.kerf', kerfVal()); } catch {} };
-$('exSvg').onclick = async () => {
-  const k = $('kerfon').checked ? kerfVal() : 0; // réglage de cette machine (navigateur), pas du module : un module partagé reste aux cotes réelles
-  KERF = k; const job = exportMarkup($('topath').checked); KERF = 0; // le dessin est fait avant le premier await
-  download(fileBase() + (k ? `_kerf${k}` : '') + '.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + await job, 'image/svg+xml');
+const exFmt = () => $('exFmt').value;
+const exShow = () => document.querySelectorAll('.ex-svg, .ex-dxf, .ex-gcode').forEach(el => el.hidden = !el.classList.contains('ex-' + exFmt()));
+const GKEYS = ['exFmt', 'gTool', 'gThick', 'gPass', 'gFeed', 'gPlunge', 'gRpm'];
+try { const g = JSON.parse(localStorage.getItem('eurorack.fao') || '{}'); for (const k of GKEYS) if (g[k] != null) $(k).value = g[k]; } catch {}
+for (const k of GKEYS) $(k).addEventListener('change', () => {
+  try { localStorage.setItem('eurorack.fao', JSON.stringify(Object.fromEntries(GKEYS.map(k => [k, $(k).value])))); } catch {}
+  exShow(); render(); });
+exShow();
+$('exGo').onclick = async () => {
+  if (exFmt() === 'svg') {
+    const k = $('kerfon').checked ? kerfVal() : 0; // réglage de cette machine (navigateur), pas du module : un module partagé reste aux cotes réelles
+    KERF = k; const job = exportMarkup($('topath').checked); KERF = 0; // le dessin est fait avant le premier await
+    download(fileBase() + (k ? `_kerf${k}` : '') + '.svg', '<?xml version="1.0" encoding="UTF-8"?>\n' + await job, 'image/svg+xml');
+  } else if (exFmt() === 'dxf') download(fileBase() + '.dxf', svgToDxf(await exportMarkup(true)), 'application/dxf');
+  else {
+    const g = gpar();
+    if (!(g.tool >= 0.3)) { msg('G-code : indique d\'abord le diamètre de ta fraise (mesuré au pied à coulisse)'); $('gTool').focus(); return; }
+    const refsq = $('refsq').checked; $('refsq').checked = false; // jamais de carré témoin fraisé
+    const markup = await exportMarkup(false); $('refsq').checked = refsq;
+    const {code, info} = toGcode(markup, g);
+    download(fileBase() + `_fraise${String(g.tool).replace('.', ',')}.nc`, code, 'text/plain');
+    msg(info);
+  }
 };
-$('exDxf').onclick = async () => download(fileBase() + '.dxf', svgToDxf(await exportMarkup(true)), 'application/dxf');
 
-// SVG d'export → DXF R12 en mm (y vers le haut) : le navigateur fait la géométrie (transformations, tracés)
-function svgToDxf(markup) {
+// SVG d'export → formes en mm, y vers le haut (cercles exacts, le reste en polylignes) : le navigateur fait la géométrie
+function exportShapes(markup) {
   const holder = document.createElement('div');
   holder.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden';
   holder.innerHTML = markup; document.body.append(holder);
   try {
     const svg = holder.querySelector('svg'), H = svg.viewBox.baseVal.height, toMm = svg.getScreenCTM().inverse();
-    const f = v => (+v.toFixed(4)).toString(), ents = [];
-    const poly = (layer, pts, closed) => pts.length > 1 && ents.push('0', 'POLYLINE', '8', layer, '66', '1', '70', closed ? '1' : '0', '10', '0', '20', '0', '30', '0',
-      ...pts.flatMap(([x, y]) => ['0', 'VERTEX', '8', layer, '10', f(x), '20', f(H - y), '30', '0']), '0', 'SEQEND', '8', layer);
+    const out = [], poly = (layer, pts, closed) => pts.length > 1 && out.push({layer, pts: pts.map(([x, y]) => [x, H - y]), closed});
     for (const el of svg.querySelectorAll('circle, ellipse, rect, line, polyline, polygon, path')) {
       if (el.closest('defs, pattern, clipPath, mask, symbol, marker')) continue;
       const cs = getComputedStyle(el);
@@ -1665,7 +1846,7 @@ function svgToDxf(markup) {
       const sc = Math.hypot(m.a, m.b);
       if (el.tagName === 'circle' && Math.abs(Math.hypot(m.c, m.d) - sc) < 1e-6 && Math.abs(m.a*m.c + m.b*m.d) < 1e-6) { // vrai cercle
         const [x, y] = pt(el.cx.baseVal.value, el.cy.baseVal.value);
-        ents.push('0', 'CIRCLE', '8', layer, '10', f(x), '20', f(H - y), '30', '0', '40', f(el.r.baseVal.value * sc));
+        out.push({layer, c: [x, H - y], r: el.r.baseVal.value * sc});
       } else if (el.tagName === 'line') poly(layer, [pt(el.x1.baseVal.value, el.y1.baseVal.value), pt(el.x2.baseVal.value, el.y2.baseVal.value)], false);
       else if (el.tagName === 'polyline' || el.tagName === 'polygon') poly(layer, [...el.points].map(p => pt(p.x, p.y)), el.tagName === 'polygon');
       else if (el.tagName === 'rect' && !el.rx.baseVal.value && !el.ry.baseVal.value) {
@@ -1684,11 +1865,72 @@ function svgToDxf(markup) {
         poly(layer, closed ? run.slice(0, -1) : run, closed);
       }
     }
-    const layer = (name, col) => ['0', 'LAYER', '2', name, '70', '0', '62', col, '6', 'CONTINUOUS'];
-    return ['0', 'SECTION', '2', 'HEADER', '9', '$ACADVER', '1', 'AC1009', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC',
+    return out;
+  } finally { holder.remove(); }
+}
+// Formes → DXF R12 en mm
+function svgToDxf(markup) {
+  const f = v => (+v.toFixed(4)).toString(), ents = [];
+  for (const s of exportShapes(markup)) {
+    if (s.c) ents.push('0', 'CIRCLE', '8', s.layer, '10', f(s.c[0]), '20', f(s.c[1]), '30', '0', '40', f(s.r));
+    else ents.push('0', 'POLYLINE', '8', s.layer, '66', '1', '70', s.closed ? '1' : '0', '10', '0', '20', '0', '30', '0',
+      ...s.pts.flatMap(([x, y]) => ['0', 'VERTEX', '8', s.layer, '10', f(x), '20', f(y), '30', '0']), '0', 'SEQEND', '8', s.layer);
+  }
+  const layer = (name, col) => ['0', 'LAYER', '2', name, '70', '0', '62', col, '6', 'CONTINUOUS'];
+  return ['0', 'SECTION', '2', 'HEADER', '9', '$ACADVER', '1', 'AC1009', '9', '$INSUNITS', '70', '4', '0', 'ENDSEC',
       '0', 'SECTION', '2', 'TABLES', '0', 'TABLE', '2', 'LAYER', '70', '3', ...layer('DECOUPE', '1'), ...layer('GRAVURE', '5'), ...layer('REPERE', '3'), '0', 'ENDTAB', '0', 'ENDSEC',
       '0', 'SECTION', '2', 'ENTITIES', ...ents, '0', 'ENDSEC', '0', 'EOF'].join('\n') + '\n';
-  } finally { holder.remove(); }
+}
+
+// Découpes → G-code (mm, G21/G90) : trajet décalé du rayon de fraise, trous d'abord, contours extérieurs en dernier
+// ponytail: décalage par sommet (onglets), juste pour les formes convexes (trous, rectangles, oblongs, panneau) ; un logo découpé creux peut s'auto-croiser
+function toGcode(markup, g) {
+  const R = g.tool/2, f = v => (+v.toFixed(3)).toString(), skipped = [];
+  const area = p => p.reduce((a, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return a + x*v - u*y; }, 0)/2;
+  const inside = ([x, y], p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi)*(y - yi)/(yj - yi) + xi) c = !c; } return c; };
+  const circ = ([cx, cy], r) => { const n = Math.max(24, Math.ceil(2*Math.PI*r/0.3)); return Array.from({length: n}, (_, k) => [cx + r*Math.cos(2*Math.PI*k/n), cy + r*Math.sin(2*Math.PI*k/n)]); };
+  const offset = (p, d) => { // d > 0 = vers l'extérieur ; p dans le sens trigonométrique
+    const n = p.length, nor = i => { const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % n], L = Math.hypot(x2 - x1, y2 - y1); return [(y2 - y1)/L, -(x2 - x1)/L]; };
+    return p.map((q, i) => { const a = nor((i - 1 + n) % n), b = nor(i); let mx = a[0] + b[0], my = a[1] + b[1]; const L = Math.hypot(mx, my) || 1; mx /= L; my /= L;
+      const k = d / Math.max(0.25, mx*b[0] + my*b[1]); return [q[0] + mx*k, q[1] + my*k]; }); };
+  const shapes = exportShapes(markup).filter(s => s.layer === 'DECOUPE');
+  const loops = shapes.filter(s => !s.c && s.closed).map(s => { let p = s.pts.filter((q, i, a) => !i || Math.hypot(q[0] - a[i - 1][0], q[1] - a[i - 1][1]) > 0.01);
+    if (area(p) < 0) p = p.reverse(); return p; });
+  const paths = []; // {pts, closed, outer, drill}
+  for (const s of shapes.filter(s => s.c)) {
+    if (s.r < R - 0.01) skipped.push(`trou Ø${fr(2*s.r)}`);
+    else if (s.r - R < 0.05) paths.push({pts: [s.c], drill: true});
+    else paths.push({pts: circ(s.c, s.r - R), closed: true});
+  }
+  for (const p of loops) {
+    const outer = !loops.some(o => o !== p && Math.abs(area(o)) > Math.abs(area(p)) && inside(p[0], o));
+    const q = offset(p, outer ? R : -R);
+    if (!outer && area(q) <= 0) { const xs = p.map(v => v[0]), ys = p.map(v => v[1]); skipped.push(`découpe ${fr(Math.max(...xs) - Math.min(...xs))} × ${fr(Math.max(...ys) - Math.min(...ys))}`); continue; }
+    paths.push({pts: q, closed: true, outer});
+  }
+  for (const s of shapes.filter(s => !s.c && !s.closed)) paths.push({pts: s.pts, closed: false}); // trait ouvert : fraisé sur la ligne
+  paths.sort((a, b) => (a.outer ? 1 : 0) - (b.outer ? 1 : 0));
+  const n = Math.ceil(g.thick/g.pass - 1e-9), SAFE = 3, THRU = 0.1; // dernière passe 0,1 mm sous la plaque
+  const L = [`(Eurorack Designer ${VERSION} - ${state.name || fileBase()})`, `(Fraise D${f(g.tool)} mm - plaque ${f(g.thick)} mm - ${n} passes de ${f(g.pass)} mm)`,
+    '(Origine X0 Y0 = coin bas gauche du panneau, Z0 = dessus de la plaque)', 'G21 G90 G17', `G0 Z${SAFE}`, ...(g.rpm ? [`M3 S${g.rpm}`, 'G4 P2'] : [])];
+  let len = 0;
+  for (const p of paths) {
+    const [x0, y0] = p.pts[0];
+    L.push(`G0 X${f(x0)} Y${f(y0)}`);
+    for (let k = 1; k <= n; k++) {
+      L.push(`G1 Z${f(k === n ? -(g.thick + THRU) : -k*g.pass)} F${g.plunge}`);
+      if (p.drill) continue;
+      const seq = p.closed ? [...p.pts.slice(1), p.pts[0]] : (k % 2 ? p.pts.slice(1) : [...p.pts].reverse().slice(1)); // trait ouvert : aller-retour
+      seq.forEach(([x, y], i) => { const [px, py] = i ? seq[i - 1] : (p.closed ? p.pts[0] : (k % 2 ? p.pts[0] : p.pts[p.pts.length - 1])); len += Math.hypot(x - px, y - py);
+        L.push(`G1 X${f(x)} Y${f(y)}` + (i ? '' : ` F${g.feed}`)); });
+    }
+    L.push(`G0 Z${SAFE}`);
+  }
+  L.push(...(g.rpm ? ['M5'] : []), 'G0 X0 Y0', 'M2');
+  const min = len/g.feed + paths.length*n*(g.pass/g.plunge);
+  return { code: L.join('\n') + '\n',
+    info: `G-code : ${paths.length} contours, fraise Ø${fr(g.tool)}, ≈ ${min >= 60 ? Math.floor(min/60) + ' h ' : ''}${Math.round(min % 60)} min` + (skipped.length ? ` — IGNORÉS, plus petits que la fraise : ${skipped.join(', ')}` : '') };
 }
 
 // ---------- Vue 3D (three.js, chargé à la première ouverture) ----------
@@ -2394,8 +2636,10 @@ let scene3d = null, draw3d = null;
 const setTheme = t => {
   document.documentElement.dataset.theme = $('theme').value = t;
   localStorage.setItem('eurorack.theme', t);
+  for (const b of document.querySelectorAll('#themes button')) b.classList.toggle('on', b.dataset.t === t);
   if (scene3d) { scene3d.background.set(css('--v3d')); draw3d(); }
 };
+for (const b of document.querySelectorAll('#themes button')) b.onclick = () => { setTheme(b.dataset.t); render(); };
 $('theme').onchange = e => { setTheme(e.target.value); render(); }; // le fond des découpes suit le thème
 setTheme([...$('theme').options].some(o => o.value === localStorage.getItem('eurorack.theme')) ? localStorage.getItem('eurorack.theme') : 'clair');
 function bumpZoom(f) {
@@ -2404,7 +2648,7 @@ function bumpZoom(f) {
     V3.camera.position.lerpVectors(V3.controls.target, V3.camera.position, 1/f);
     V3.controls.update(); V3.draw(); return;
   }
-  if (mobile.matches || view === 'rack') zoomMul = Math.min(5, Math.max(0.4, zoomMul*f));
+  if (mobile.matches || view === 'rack' || view === 'rail') zoomMul = Math.min(5, Math.max(0.4, zoomMul*f));
   else $('zoom').value = Math.min(10, Math.max(2, +$('zoom').value * f));
   render();
 }
@@ -2414,14 +2658,14 @@ if (!LAB) $('secQuote').remove(); // rien de tout ça dans la version publiée
 $('hide').oninput = render; $('detail').oninput = render; $('rails').oninput = render; $('cotes').oninput = render; $('grid').oninput = render; $('zoom').oninput = render; $('pcol').oninput = () => paint();
 function setView(v) {
   view = v;
-  for (const [id, m] of [['vPlan', 'plan'], ['vReal', 'real'], ['v3d', '3d'], ['vRack', 'rack']]) $(id).classList.toggle('on', v === m);
-  $('hideRow').style.display = v === 'plan' || v === 'rack' ? 'none' : '';
-  $('editbar').style.display = $('bugs').style.display = v === 'rack' ? 'none' : '';
+  for (const [id, m] of [['vPlan', 'plan'], ['vReal', 'real'], ['v3d', '3d'], ['vRack', 'rack'], ['vRail', 'rail']]) $(id).classList.toggle('on', v === m);
+  $('hideRow').style.display = v === 'plan' || v === 'rack' || v === 'rail' ? 'none' : '';
+  $('editbar').style.display = $('bugs').style.display = v === 'rack' || v === 'rail' ? 'none' : '';
   document.body.classList.toggle('v3d', v === '3d');
   render();
 }
 $('bugs').onclick = e => { const d = e.target.closest('[data-bug]'); if (d) { sel = +d.dataset.bug; render(); } };
-$('vPlan').onclick = () => setView('plan'); $('vReal').onclick = () => setView('real'); $('v3d').onclick = () => setView('3d'); $('vRack').onclick = () => setView('rack');
+$('vPlan').onclick = () => setView('plan'); $('vReal').onclick = () => setView('real'); $('v3d').onclick = () => setView('3d'); $('vRack').onclick = () => setView('rack'); $('vRail').onclick = () => setView('rail');
 
 // Glisser-déposer : aimant sur les autres éléments / axe central, sinon sur la grille
 let drag = null, guideX = null, guideY = null;
@@ -2530,6 +2774,7 @@ document.onkeydown = e => {
 
 // ---------- Démarrage : reprendre le travail en cours ----------
 try { const j = localStorage.getItem('eurorack.current'); if (j) state = normalize(JSON.parse(j)); } catch {}
+versMusee(readLib());
 syncInputs();
 render();
 </script>

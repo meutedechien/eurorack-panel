@@ -11,7 +11,9 @@ Dessinez les faces avant de vos modules Eurorack directement dans le navigateur,
 - image de référence en filigrane, pour décalquer un agencement existant ;
 - import d'un panneau SVG existant (fabricants open source) converti en éléments modifiables ;
 - bibliothèque de modules, import/export en .json, annuler/rétablir ;
-- export SVG 1:1 en mm pour la découpe et la gravure laser (textes convertis en tracés).
+- export SVG 1:1 en mm pour la découpe et la gravure laser (textes convertis en tracés), DXF pour un fabricant, G-code pour une fraiseuse ;
+- rack virtuel pour organiser ses modules, et générateur de rails ;
+- thèmes jour, nuit et phosphore.
 
 **▶ Utiliser l'app : https://meutedechien.github.io/eurorack-panel/**
 
